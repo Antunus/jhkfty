@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu - Restaurant Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            border-radius: 20px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #3a3a3a;
+            border: 2px solid #ff6b35;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .menu-item {
+            background: #2a2a2a;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, transparent 60%);
+        }
+
+        .menu-content {
+            padding: 25px;
+        }
+
+        .menu-category {
+            display: inline-block;
+            background: #ff6b35;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .menu-title {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .menu-description {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #3a3a3a;
+        }
+
+        .menu-price {
+            font-size: 1.8em;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-buttons {
+                gap: 10px;
+            }
+
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Our Signature Menu</h1>
+            <p>Discover our carefully crafted culinary masterpieces</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">All Items</button>
+            <button class="filter-btn" data-category="appetizers">Appetizers</button>
+            <button class="filter-btn" data-category="mains">Main Courses</button>
+            <button class="filter-btn" data-category="desserts">Desserts</button>
+            <button class="filter-btn" data-category="beverages">Beverages</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be inserted here -->
+        </div>
+    </div>
+
+    <script>
+        const menuItems = [
+            {
+                category: 'appetizers',
+                icon: '🥗',
+                title: 'Caesar Salad Supreme',
+                description: 'Crisp romaine lettuce, parmesan shavings, homemade croutons, and our signature Caesar dressing',
+                price: 12.99
+            },
+            {
+                category: 'appetizers',
+                icon: '🦐',
+                title: 'Garlic Butter Shrimp',
+                description: 'Succulent shrimp sautéed in garlic butter with fresh herbs and lemon zest',
+                price: 15.99
+            },
+            {
+                category: 'appetizers',
+                icon: '🍄',
+                title: 'Stuffed Mushrooms',
+                description: 'Button mushrooms filled with herb cream cheese, breadcrumbs, and topped with parmesan',
+                price: 10.99
+            },
+            {
+                category: 'mains',
+                icon: '🥩',
+                title: 'Prime Ribeye Steak',
+                description: '12oz aged ribeye, grilled to perfection, served with roasted vegetables and garlic mashed potatoes',
+                price: 34.99
+            },
+            {
+                category: 'mains',
+                icon: '🍝',
+                title: 'Truffle Pasta Carbonara',
+                description: 'Fresh fettuccine with pancetta, egg yolk, parmesan, and black truffle oil',
+                price: 24.99
+            },
+            {
+                category: 'mains',
+                icon: '🐟',
+                title: 'Grilled Salmon Fillet',
+                description: 'Atlantic salmon with lemon butter sauce, asparagus, and wild rice pilaf',
+                price: 28.99
+            },
+            {
+                category: 'mains',
+                icon: '🍗',
+                title: 'Herb Roasted Chicken',
+                description: 'Half chicken marinated in rosemary and thyme, served with seasonal vegetables',
+                price: 22.99
+            },
+            {
+                category: 'desserts',
+                icon: '🍰',
+                title: 'Chocolate Lava Cake',
+                description: 'Warm chocolate cake with a molten center, served with vanilla ice cream',
+                price: 9.99
+            },
+            {
+                category: 'desserts',
+                icon: '🍮',
+                title: 'Crème Brûlée',
+                description: 'Classic French custard with a caramelized sugar crust and fresh berries',
+                price: 8.99
+            },
+            {
+                category: 'desserts',
+                icon: '🥧',
+                title: 'New York Cheesecake',
+                description: 'Rich and creamy cheesecake with graham cracker crust and berry compote',
+                price: 10.99
+            },
+            {
+                category: 'beverages',
+                icon: '🍷',
+                title: 'House Red Wine',
+                description: 'Full-bodied Cabernet Sauvignon with notes of blackberry and oak',
+                price: 8.99
+            },
+            {
+                category: 'beverages',
+                icon: '🍹',
+                title: 'Tropical Paradise',
+                description: 'Refreshing blend of mango, pineapple, coconut, and passion fruit',
+                price: 7.99
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+
+            const filteredItems = filter === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === filter);
+
+            filteredItems.forEach(item => {
+                const menuCard = document.createElement('div');
+                menuCard.className = 'menu-item';
+                menuCard.innerHTML = `
+                    <div class="menu-image">${item.icon}</div>
+                    <div class="menu-content">
+                        <span class="menu-category">${item.category}</span>
+                        <h3 class="menu-title">${item.title}</h3>
+                        <p class="menu-description">${item.description}</p>
+                        <div class="menu-footer">
+                            <span class="menu-price">$${item.price.toFixed(2)}</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(menuCard);
+            });
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.category;
+                renderMenu(currentFilter);
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('order-btn')) {
+                alert('Order functionality would be implemented here!');
+            }
+        });
+
+        renderMenu();
+    </script>
+</body>
+</html>
